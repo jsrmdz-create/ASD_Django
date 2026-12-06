@@ -114,8 +114,16 @@ WSGI_APPLICATION = 'student_information_system.wsgi.application'
 #     }
 # }
 
-DATABASES = {
-    'default': {
+DATABASE_URL = os.environ.get('DATABASE_URL')
+TEACHER_DATABASE_URL = os.environ.get('TEACHER_DATABASE_URL')
+LOCAL_USE_POSTGRES = os.environ.get('LOCAL_USE_POSTGRES', '').lower() in {'1', 'true', 'yes'}
+
+if DATABASE_URL:
+    default_database = dj_database_url.parse(
+        DATABASE_URL, conn_max_age=600, ssl_require=not DEBUG
+    )
+elif LOCAL_USE_POSTGRES:
+    default_database = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.environ.get('DB_NAME', 'student_information_db'),
         'USER': os.environ.get('DB_USER', 'django_user'),
@@ -123,19 +131,25 @@ DATABASES = {
         'HOST': os.environ.get('DB_HOST', 'localhost'),
         'PORT': os.environ.get('DB_PORT', '5432'),
     }
-}
-if os.environ.get('DATABASE_URL'):
-    DATABASES['default'] = dj_database_url.parse(
-        os.environ['DATABASE_URL'], conn_max_age=600, ssl_require=not DEBUG
-    )
-
-if os.environ.get('TEACHER_DATABASE_URL'):
-    DATABASES['teachers'] = dj_database_url.parse(
-        os.environ['TEACHER_DATABASE_URL'], conn_max_age=600, ssl_require=not DEBUG
-    )
-elif os.environ.get('DATABASE_URL'):
-    DATABASES['teachers'] = DATABASES['default'].copy()
 else:
+    # Use a local SQLite file by default so development doesn't require PostgreSQL credentials.
+    default_database = {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+
+DATABASES = {'default': default_database}
+
+if TEACHER_DATABASE_URL:
+    DATABASES['teachers'] = dj_database_url.parse(
+        TEACHER_DATABASE_URL, conn_max_age=600, ssl_require=not DEBUG
+    )
+    DATABASE_ROUTERS = ['student_information_system.db_router.TeacherDatabaseRouter']
+elif DATABASE_URL:
+    # Render's single Postgres database serves both apps.
+    DATABASES['teachers'] = default_database.copy()
+    DATABASE_ROUTERS = []
+elif LOCAL_USE_POSTGRES:
     DATABASES['teachers'] = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.environ.get('TEACHER_DB_NAME', 'teacher_information_db'),
@@ -144,12 +158,10 @@ else:
         'HOST': os.environ.get('TEACHER_DB_HOST', 'localhost'),
         'PORT': os.environ.get('TEACHER_DB_PORT', '5432'),
     }
-
-if os.environ.get('DATABASE_URL') and not os.environ.get('TEACHER_DATABASE_URL'):
-    # On the hosted single-database setup, keep all models and migrations on default.
-    DATABASE_ROUTERS = []
-else:
     DATABASE_ROUTERS = ['student_information_system.db_router.TeacherDatabaseRouter']
+else:
+    DATABASES['teachers'] = default_database.copy()
+    DATABASE_ROUTERS = []
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
