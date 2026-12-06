@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'False').lower() in {'1', 'true', 'yes'}
+DEBUG = os.environ.get('DEBUG', 'True').lower() in {'1', 'true', 'yes'}
 
 SECRET_KEY = os.environ.get('SECRET_KEY')
 if not SECRET_KEY:
