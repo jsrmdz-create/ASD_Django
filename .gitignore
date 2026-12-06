@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+
+# Local settings and databases
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.db
+
+# Generated static files and editor/OS noise
+staticfiles/
+.DS_Store
+Thumbs.db

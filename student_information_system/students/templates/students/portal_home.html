@@ -1,0 +1,50 @@
+{% extends 'students/base.html' %}
+
+{% block body_class %}portal-home-page{% endblock %}
+{% block brand_name %}DAYAZ{% endblock %}
+{% block header_note %}Portal{% endblock %}
+{% block exit_link %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4 portal-home">
+    <section class="portal-intro">
+        <div>
+            <h1>INFORMATION SYSTEMS PORTAL</h1>
+            <p class="page-description">Choose which records you want to manage.</p>
+        </div>
+    </section>
+
+    <section class="portal-options" aria-label="Choose a management system">
+        <article class="portal-option">
+            <h2>Students</h2>
+            <p>View, search, add, edit, and delete student records.</p>
+            <a class="btn btn-primary portal-button" href="{% url 'student_list' %}">Student</a>
+        </article>
+        <article class="portal-option">
+            <h2>Teachers</h2>
+            <p>View, search, add, edit, and delete teacher records.</p>
+            <a class="btn btn-primary portal-button" href="{% url 'teacher_list' %}">Teacher</a>
+        </article>
+    </section>
+</div>
+<style>
+    .portal-home-page .brand-mark { display: none; }
+    .portal-home-page main { flex: 1; }
+    .portal-home { padding-top: clamp(2rem, 5vh, 3.5rem); padding-bottom: 3rem; }
+    .portal-intro { display: flex; align-items: center; justify-content: flex-start; margin-bottom: 2rem; text-align: left; }
+    .portal-intro > div { position: relative; padding-top: 1rem; }
+    .portal-intro > div::before { position: absolute; top: 0; left: 0; width: 3.5rem; height: .25rem; border-radius: 1rem; background: var(--ink); content: ""; }
+    .portal-intro h1 { margin: 0; font-size: clamp(1.5rem, 3.2vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -.05em; white-space: nowrap; }
+    .portal-intro .page-description { margin: .65rem 0 0; color: var(--muted); font-size: 1.1rem; }
+    .portal-options { display: grid; max-width: 800px; margin: 0 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .portal-option { display: flex; min-height: 230px; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem 1.25rem; border: 1px solid #e5e5e5; border-radius: .85rem; background: #fff; box-shadow: 0 8px 22px rgb(0 0 0 / 5%); text-align: center; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+    .portal-option:hover { transform: translateY(-3px); border-color: #c9c9c9; box-shadow: 0 14px 28px rgb(0 0 0 / 8%); }
+    .portal-option h2 { margin: 0; font-size: 1.7rem; font-weight: 750; letter-spacing: -.04em; }
+    .portal-option > p { max-width: 27rem; margin: .45rem 0 1rem; color: var(--muted); font-size: 1rem; line-height: 1.45; }
+    .portal-button { display: inline-flex; align-items: center; justify-content: center; margin-top: .25rem; padding: .5rem .9rem; border-radius: .55rem; font-size: .9rem; }
+    .portal-button:focus-visible { outline: 3px solid #7b8794; outline-offset: 3px; }
+    @media (max-width: 650px) { .portal-options { max-width: 380px; grid-template-columns: 1fr; gap: 1rem; } .portal-option { min-height: 205px; } .portal-home { padding-top: 2rem; } }
+    @media (max-width: 575.98px) { .portal-intro h1 { font-size: clamp(1rem, 4.6vw, 1.45rem); letter-spacing: -.045em; } .portal-intro .page-description { font-size: 1rem; } }
+    @media (prefers-reduced-motion: reduce) { .portal-option { transition: none; } }
+</style>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'teachers/base.html' %}
+
+{% block body_class %}teacher-form-page teacher-delete-page{% endblock %}
+
+{% block content %}
+<div class="container mt-4 teacher-form-page-content">
+    <section class="page-heading form-page-heading">
+        <div>
+            <p class="eyebrow">TEACHER DIRECTORY</p>
+            <h1>Delete Teacher</h1>
+            <p class="page-description">Confirm that you want to remove this teacher record.</p>
+        </div>
+        <div class="page-heading-actions">
+            <a href="{% url 'teacher_list' %}" class="btn btn-secondary">Back to List</a>
+            <button type="submit" form="delete-teacher-form" class="btn btn-primary">Confirm Delete</button>
+        </div>
+    </section>
+
+    <form id="delete-teacher-form" class="teacher-form" method="POST">
+        {% csrf_token %}
+        <div class="delete-summary">
+            <p>You are about to delete this teacher:</p>
+            <strong>{{ teacher.teacher_id }} · {{ teacher.first_name }} {{ teacher.last_name }}</strong>
+            <p class="mb-0 mt-2">{{ teacher.email }} · {{ teacher.department }}</p>
+        </div>
+        <div class="teacher-form-actions">
+            <button type="submit" class="btn btn-primary">Confirm Delete</button>
+            <a href="{% url 'teacher_list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+<style>
+    .teacher-delete-page .teacher-form { display: flex; width: min(100%, 560px); flex-direction: column; gap: .75rem; margin: 1rem auto 2rem; padding: 1.25rem; text-align: center; }
+    .teacher-delete-page .delete-summary { padding: 0; background: transparent; }
+    .teacher-delete-page .delete-summary p { color: var(--ink); }
+    .teacher-delete-page .teacher-form-actions { justify-content: center; margin-top: 0; }
+    .teacher-delete-page .btn { padding: .5rem .85rem; font-size: .9rem; }
+</style>
+{% endblock %}
