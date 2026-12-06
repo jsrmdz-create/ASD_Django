@@ -145,7 +145,11 @@ else:
         'PORT': os.environ.get('TEACHER_DB_PORT', '5432'),
     }
 
-DATABASE_ROUTERS = ['student_information_system.db_router.TeacherDatabaseRouter']
+if os.environ.get('DATABASE_URL') and not os.environ.get('TEACHER_DATABASE_URL'):
+    # On the hosted single-database setup, keep all models and migrations on default.
+    DATABASE_ROUTERS = []
+else:
+    DATABASE_ROUTERS = ['student_information_system.db_router.TeacherDatabaseRouter']
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
