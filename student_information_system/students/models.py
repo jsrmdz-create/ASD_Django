@@ -3,11 +3,11 @@ from django.db import models
 # Create your models here.
 
 class Student(models.Model):
-   first_name = models.CharField(max_length=100)
-   middle_name = models.CharField(max_length=100, blank=True, null=True)
-   last_name = models.CharField(max_length=100)
+   first_name = models.CharField(max_length=80)
+   middle_name = models.CharField(max_length=80, blank=True, null=True)
+   last_name = models.CharField(max_length=80)
    age = models.IntegerField()
-   course = models.CharField(max_length=100)
+   course = models.CharField(max_length=80)
    email = models.EmailField(
       default="example@example.com",
       unique=True

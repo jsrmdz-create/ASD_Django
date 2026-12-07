@@ -123,10 +123,12 @@ if DATABASE_URL:
         DATABASE_URL, conn_max_age=600, ssl_require=not DEBUG
     )
 elif LOCAL_USE_POSTGRES:
+    # Local PostgreSQL on the developer's machine. Render uses DATABASE_URL above,
+    # so these defaults and LOCAL_USE_POSTGRES do not change the deployed database.
     default_database = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.environ.get('DB_NAME', 'student_information_db'),
-        'USER': os.environ.get('DB_USER', 'django_user'),
+        'USER': os.environ.get('DB_USER', 'student_local'),
         'PASSWORD': os.environ.get('DB_PASSWORD', ''),
         'HOST': os.environ.get('DB_HOST', 'localhost'),
         'PORT': os.environ.get('DB_PORT', '5432'),
@@ -153,7 +155,7 @@ elif LOCAL_USE_POSTGRES:
     DATABASES['teachers'] = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.environ.get('TEACHER_DB_NAME', 'teacher_information_db'),
-        'USER': os.environ.get('TEACHER_DB_USER', 'django_users'),
+        'USER': os.environ.get('TEACHER_DB_USER', 'teacher_local'),
         'PASSWORD': os.environ.get('TEACHER_DB_PASSWORD', ''),
         'HOST': os.environ.get('TEACHER_DB_HOST', 'localhost'),
         'PORT': os.environ.get('TEACHER_DB_PORT', '5432'),
